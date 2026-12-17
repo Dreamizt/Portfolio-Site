@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dreamist | Justin Everson — Portfolio</title>
+    <meta name="description" content="Justin Everson — web designer and graphic artist blending digital and traditional art with logic and precision.">
+    <meta name="theme-color" content="#0F0F0F">
+
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preload" as="image" href="images/moon.webp" type="image/webp">
+
+    <script>document.documentElement.classList.add('js', 'is-loading');</script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Page loader -->
+    <div class="loader" aria-hidden="true">
+        <div class="loader__panel loader__panel--top"></div>
+        <div class="loader__panel loader__panel--bottom"></div>
+        <div class="loader__inner">
+            <span class="loader__word">Dreamist</span>
+            <span class="loader__count"><b id="count">0</b>%</span>
+            <span class="loader__bar"><i></i></span>
+        </div>
+    </div>
+
+    <div class="progress" aria-hidden="true"><i></i></div>
+
+    <!-- Header / navigation -->
+    <header class="site-header">
+        <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
+                <path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM64 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L96 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z" />
+            </svg>
+        </button>
+
+        <nav class="nav" aria-label="Primary">
+            <a class="nav-item" href="#about" data-label="About" data-target="about">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="svg-icons" aria-hidden="true">
+                    <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm0 18.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25c.691 0 1.25.56 1.25 1.25s-.559 1.25-1.25 1.25zm1.961-5.928c-.904.975-.947 1.514-.935 2.178h-2.005c-.007-1.475.02-2.125 1.431-3.468.573-.544 1.025-.975.962-1.821-.058-.805-.73-1.226-1.365-1.226-.709 0-1.538.527-1.538 2.013h-2.01c0-2.4 1.409-3.95 3.59-3.95 1.036 0 1.942.339 2.55.955.57.578.865 1.372.854 2.298-.016 1.383-.857 2.291-1.534 3.021z" />
+                </svg>
+            </a>
+            <a class="nav-item" href="#portfolio" data-label="Portfolio" data-target="portfolio">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" class="svg-icons" aria-hidden="true">
+                    <path d="M184 48l144 0c4.4 0 8 3.6 8 8l0 40L176 96l0-40c0-4.4 3.6-8 8-8zm-56 8l0 40L64 96C28.7 96 0 124.7 0 160l0 96 192 0 128 0 192 0 0-96c0-35.3-28.7-64-64-64l-64 0 0-40c0-30.9-25.1-56-56-56L184 0c-30.9 0-56 25.1-56 56zM512 288l-192 0 0 32c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32l0-32L0 288 0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-128z" />
+                </svg>
+            </a>
+            <a class="nav-item" href="#contact" data-label="Contact" data-target="contact">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor" class="svg-icons" aria-hidden="true">
+                    <path d="M0 96l576 0c0-35.3-28.7-64-64-64L64 32C28.7 32 0 60.7 0 96zm0 32L0 416c0 35.3 28.7 64 64 64l448 0c35.3 0 64-28.7 64-64l0-288L0 128zM64 405.3c0-29.5 23.9-53.3 53.3-53.3l117.3 0c29.5 0 53.3 23.9 53.3 53.3c0 5.9-4.8 10.7-10.7 10.7L74.7 416c-5.9 0-10.7-4.8-10.7-10.7zM176 192a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm176 16c0-8.8 7.2-16 16-16l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16zm0 64c0-8.8 7.2-16 16-16l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16zm0 64c0-8.8 7.2-16 16-16l128 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-128 0c-8.8 0-16-7.2-16-16z" />
+                </svg>
+            </a>
+        </nav>
+
+        <button class="icon-btn theme-btn" type="button" aria-label="Switch to light theme" aria-pressed="false">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M0 12c0 6.627 5.373 12 12 12s12-5.373 12-12-5.373-12-12-12-12 5.373-12 12zm2 0c0-5.514 4.486-10 10-10v20c-5.514 0-10-4.486-10-10z" />
+            </svg>
+        </button>
+    </header>
+
+    <!-- Full-screen menu -->
+    <div class="menu" id="menu" aria-hidden="true">
+        <ul>
+            <li><a href="#home" style="--i:0"><small>00</small><span>Home</span></a></li>
+            <li><a href="#about" style="--i:1"><small>01</small><span>About</span></a></li>
+            <li><a href="#portfolio" style="--i:2"><small>02</small><span>Portfolio</span></a></li>
+            <li><a href="#contact" style="--i:3"><small>03</small><span>Contact</span></a></li>
+        </ul>
+    </div>
+
+    <main>
+
+        <!-- 00 · HERO -->
+        <section id="home" class="hero scene" data-scene>
+            <div class="hero__sky" aria-hidden="true">
+                <div class="stars" id="stars"></div>
+                <div class="hero__glow"></div>
+            </div>
+
+            <div class="hero__moon" aria-hidden="true">
+                <img src="images/moon.webp" alt="" width="1200" height="1173" decoding="async" fetchpriority="high">
+            </div>
+
+            <div class="hero__inner">
+                <div class="hero__top">
+                    <p class="eyebrow rise" style="--d:0.9s">Web design &nbsp;·&nbsp; Digital art &nbsp;·&nbsp; Illustration</p>
+                    <h1 class="hero__title" data-split>Dreamist</h1>
+                </div>
+
+                <div class="hero__copy">
+                    <p class="rise" style="--d:1.5s">In the expanse of creativity and intellect, I am Justin—a specialist in both artistic expression
+                        and logical precision. With a mind honed by science and math, I blend digital and traditional
+                        art to connect imagination with exactness.</p>
+                    <p class="rise" style="--d:1.65s">This site is a gateway to my world, where math and art unite in structured beauty. From code
+                        to canvas, my journey is driven by challenge, creativity, and excellence.</p>
+                </div>
+            </div>
+
+            <a class="scroll-cue rise" style="--d:2s" href="#about" aria-label="Scroll to About">
+                <span>Scroll</span><i></i>
+            </a>
+        </section>
+
+        <!-- 01 · ABOUT -->
+        <section id="about" class="about scene" data-scene>
+            <div class="sticky">
+                <div class="about__glow" aria-hidden="true"></div>
+
+                <article class="about__text">
+                    <p class="kicker" data-reveal>01 &mdash; About</p>
+                    <h2 class="big" data-reveal="mask"><span>About</span></h2>
+                    <h3 data-reveal style="--d:.15s">My name is Justin Everson</h3>
+                    <p class="scrub" data-scrub>I am a versatile creative professional with a passion for both artistic design and technical problem-solving.
+                        As a skilled web designer and graphic artist, I excel in both digital and traditional mediums, creating
+                        visually compelling and functional projects. My strong foundation in mathematics and science complements my
+                        creative expertise, allowing me to approach challenges with a blend of logical precision and imaginative
+                        flair. I am dedicated to continuous learning and thrive in environments where creativity meets innovation.</p>
+                </article>
+
+                <figure class="about__star" aria-hidden="true">
+                    <img src="images/star_black.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async">
+                </figure>
+            </div>
+        </section>
+
+        <!-- 02 · PORTFOLIO -->
+        <section id="portfolio" class="work scene" data-scene>
+            <div class="sticky">
+                <div class="work__media" aria-hidden="true">
+                    <video muted loop playsinline preload="metadata" poster="video/winter-poster.jpg">
+                        <source src="video/winter.mp4" type="video/mp4">
+                    </video>
+                    <div class="work__shade"></div>
+                </div>
+
+                <article class="portfolio">
+                    <div class="portfolio__head">
+                        <p class="kicker">02 &mdash; Selected work</p>
+                        <h2 class="big">Portfolio</h2>
+                    </div>
+
+                    <div class="portfolio-container">
+                        <article class="box art is-active" style="--i:0" tabindex="0">
+                            <span class="box__num">01</span>
+                            <div class="box__body">
+                                <h3>Art</h3>
+                                <p>Digital and traditional illustration, from landscapes to concept pieces.</p>
+                            </div>
+                        </article>
+
+                        <article class="box programming" style="--i:1" tabindex="0">
+                            <span class="box__num">02</span>
+                            <div class="box__body">
+                                <h3>Programming</h3>
+                                <p>Clean, responsive websites built with care.</p>
+                                <div class="box__icons">
+                                    <img src="images/html.png" alt="HTML" width="36" height="36" loading="lazy">
+                                    <img src="images/css.png" alt="CSS" width="36" height="36" loading="lazy">
+                                    <img src="images/js.png" alt="JavaScript" width="36" height="36" loading="lazy">
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="box graphic" style="--i:2" tabindex="0">
+                            <span class="box__num">03</span>
+                            <div class="box__body">
+                                <h3>Graphic</h3>
+                                <p>Visual identities and layouts where structure meets style.</p>
+                            </div>
+                        </article>
+
+                        <article class="box demon" style="--i:3" tabindex="0">
+                            <span class="box__num">04</span>
+                            <div class="box__body">
+                                <h3>Demon</h3>
+                                <p>A darker personal series. More coming soon.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <p class="portfolio__note">My work and skills</p>
+                </article>
+
+                <p class="watermark" aria-hidden="true">daydream</p>
+            </div>
+        </section>
+
+        <!-- 03 · CONTACT -->
+        <section id="contact" class="contact">
+            <p class="kicker" data-reveal>03 &mdash; Contact</p>
+
+            <h2 class="mega" data-reveal="mask" aria-label="Let's build something dreamy.">
+                <span class="line" aria-hidden="true"><span style="--d:0s">Let&rsquo;s build</span></span>
+                <span class="line" aria-hidden="true"><span style="--d:.12s">something</span></span>
+                <span class="line accent" aria-hidden="true"><span style="--d:.24s">dreamy.</span></span>
+            </h2>
+
+            <!-- TODO: replace with your real email address -->
+            <a class="btn magnetic" href="mailto:hello@example.com" data-reveal style="--d:.4s">
+                <span>Say hello</span>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+
+            <footer class="foot">
+                <span>&copy; <span id="year">2026</span> Justin Everson</span>
+                <a href="#home">Back to top &uarr;</a>
+            </footer>
+        </section>
+
+    </main>
+
+    <noscript>
+        <style>
+            .loader { display: none !important; }
+            .rise, [data-reveal], .char, .line > span { opacity: 1 !important; transform: none !important; }
+            .scrub .w { opacity: 1 !important; }
+        </style>
+    </noscript>
+</body>
+
+</html>
